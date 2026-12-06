@@ -4,6 +4,7 @@ import type { TaonCmsContentEntity } from './taon-cms-content.entity';
 export enum TaonCmsContentType {
   Normal = 'normal',
   Video = 'video',
+  YoutubeVideo = 'youtube-video',
   Audio = 'audio',
   Attachment = 'attachment',
   JsonTable = 'json-table',
@@ -20,6 +21,8 @@ export interface TaonCmsContentFields {
   slug: string;
   body: string | null;
   videoKey: string | null;
+  youtubeVideoId: string | null;
+  youtubeVideoUrl: string | null;
   audioKey: string | null;
   attachmentKey: string | null;
   thumbnailKey: string | null;
@@ -73,6 +76,19 @@ export interface TaonCmsCreateRelatedChildInput {
   thumbnailKey: string;
 }
 
+export interface TaonCmsCreateRelatedYoutubeChildInput {
+  title: string;
+  youtubeVideoId: string;
+  youtubeVideoUrl: string;
+  thumbnailKey: string;
+}
+
+export interface TaonCmsCreateRelatedYoutubeChildResult {
+  child: TaonCmsContentEntity;
+  parentVersion: number;
+  created: boolean;
+}
+
 export interface TaonCmsCreateRelatedChildResult {
   child: TaonCmsContentEntity;
   parentVersion: number;
@@ -84,6 +100,25 @@ export interface TaonCmsPublicVideoChild {
   excerpt: string | null;
   videoUrl: string;
   posterUrl: string;
+  youtubeVideoId?: string;
+}
+
+export interface TaonCmsYoutubeVideoSearchResult {
+  videoId: string;
+  title: string;
+  thumbnailUrl: string;
+  watchUrl: string;
+}
+
+export interface TaonCmsYoutubePlaylistResult {
+  videos: TaonCmsYoutubeVideoSearchResult[];
+  complete: boolean;
+  warning?: string;
+}
+
+export interface TaonCmsYoutubeThumbnail {
+  contentType: string;
+  base64: string;
 }
 
 export interface TaonCmsUpdateContent extends Partial<TaonCmsContentFields> {

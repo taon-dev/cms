@@ -1,0 +1,85 @@
+<div class="youtube-selector">
+  <h2>{{ t.gettext('Select a YouTube video') }}</h2>
+  <div class="search-row">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ t.gettext('Search YouTube') }}</mat-label>
+      <input
+        matInput
+        [value]="searchText()"
+        [disabled]="searching()"
+        (input)="updateSearch($event)"
+        (keyup.enter)="search()" />
+    </mat-form-field>
+    <button
+      mat-flat-button
+      type="button"
+      [disabled]="searching() || !searchText().trim()"
+      (click)="search()">
+      {{ t.gettext('Search') }}
+    </button>
+  </div>
+  @if (searching()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (error()) {
+    <p role="status">{{ error() }}</p>
+  }
+  <div class="results" role="list">
+    @for (video of results(); track video.videoId) {
+      <button
+        class="result"
+        type="button"
+        role="listitem"
+        [class.selected]="selected()?.videoId === video.videoId"
+        (click)="select(video)">
+        <img [src]="video.thumbnailUrl" [alt]="video.title" />
+        <span>{{ video.title }}</span>
+      </button>
+    } @empty {
+      <p>{{ t.gettext('Search results will appear here.') }}</p>
+    }
+  </div>
+  <section class="direct-entry" aria-labelledby="direct-entry-title">
+    <h3 id="direct-entry-title">{{ t.gettext('Paste a video URL or ID') }}</h3>
+    <div class="search-row">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ t.gettext('YouTube URL or video ID') }}</mat-label>
+        <input
+          matInput
+          [value]="directEntry()"
+          (input)="updateDirectEntry($event)"
+          (keyup.enter)="useDirectEntry()" />
+      </mat-form-field>
+      <button mat-button type="button" (click)="useDirectEntry()">
+        {{ t.gettext('Use video') }}
+      </button>
+    </div>
+    @if (directEntryError()) {
+      <p class="error" role="alert">{{ directEntryError() }}</p>
+    }
+  </section>
+  @if (selected(); as video) {
+    <section class="selected-video" aria-labelledby="selected-video-title">
+      <h3 id="selected-video-title">{{ video.title }}</h3>
+      <taon-cms-youtube-video
+        [videoId]="video.videoId"
+        [title]="video.title"
+        [thumbnailUrl]="video.thumbnailUrl" />
+      <a [href]="video.watchUrl" target="_blank" rel="noopener">
+        {{ t.gettext('Open on YouTube') }}
+      </a>
+    </section>
+  }
+  <footer>
+    <button mat-button type="button" (click)="dialogRef.close()">
+      {{ t.gettext('Cancel') }}
+    </button>
+    <button
+      mat-flat-button
+      type="button"
+      [disabled]="!selected()"
+      (click)="confirm()">
+      {{ t.gettext('Confirm selection') }}
+    </button>
+  </footer>
+</div>

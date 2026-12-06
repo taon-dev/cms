@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Language: pl-PL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:63
+msgid "Current YouTube video"
+msgstr "Bieżący film YouTube"
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:93
+msgid "No YouTube videos were found."
+msgstr "Nie znaleziono filmów YouTube."
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:98
+msgid "YouTube search failed. You can still paste a video URL or ID below."
+msgstr "Wyszukiwanie YouTube nie powiodło się. Nadal możesz wkleić poniżej adres URL lub identyfikator filmu."
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:111
+msgid "Enter a valid YouTube video URL or 11-character video ID."
+msgstr "Wprowadź prawidłowy adres URL filmu YouTube lub 11-znakowy identyfikator filmu."
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:118
+msgid "YouTube video [[ videoId ]]"
+msgstr "Film YouTube [[ videoId ]]"

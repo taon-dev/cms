@@ -89,6 +89,7 @@ import type {
   TaonCmsPostVersionLinks,
 } from '../../taon-cms-content/taon-cms-content.models';
 import { TaonCmsContentType } from '../../taon-cms-content/taon-cms-content.models';
+import type { TaonCmsYoutubeVideoSearchResult } from '../../taon-cms-content/taon-cms-content.models';
 import { resolveTemplateVariables } from '../../taon-cms-content/taon-cms-template-variables';
 import type { TaonCmsTemplateVariable } from '../../taon-cms-content/taon-cms-template-variables';
 import { TaonCmsTagApiService } from '../../taon-cms-tag/taon-cms-tag-api.service';
@@ -106,7 +107,14 @@ import { TaonCmsEditableDirective } from './taon-cms-editable.directive';
 import { TaonCmsPostChoiceDialogComponent } from './taon-cms-post-choice-dialog.component';
 import type { TaonCmsPostChoiceDialogData } from './taon-cms-post-choice-dialog.component';
 import { TaonCmsPostThumbnailComponent } from './taon-cms-post-thumbnail.component';
+import { TaonCmsYoutubeVideoComponent } from './taon-cms-youtube-video.component';
+import { TaonYoutubeVideoSelectorComponent } from './taon-yt-video-selector.component';
+import type { TaonYoutubeVideoSelectorData } from './taon-yt-video-selector.component';
 import type { TaonCmsPostDraft, TaonCmsPostMode } from './taon-cms-post.models';
+import {
+  parseYoutubePlaylistId,
+  youtubeWatchUrl,
+} from '../../taon-cms-content/taon-cms-youtube';
 import {
   defaultThumbnailKey,
   defaultThumbnailUrl,
@@ -157,6 +165,7 @@ interface RelatedChildFileSelection {
     MatDividerModule,
     DragDropModule,
     TaonCmsPostThumbnailComponent,
+    TaonCmsYoutubeVideoComponent,
     TaonSpreadsheetTableComponent,
     JsonPipe,
   ],
@@ -215,6 +224,8 @@ export class TaonCmsPostComponent implements AfterViewInit, OnDestroy {
     excerpt: '',
     body: '',
     videoKey: null,
+    youtubeVideoId: null,
+    youtubeVideoUrl: null,
     audioKey: null,
     attachmentKey: null,
     thumbnailKey: null,
@@ -236,6 +247,10 @@ export class TaonCmsPostComponent implements AfterViewInit, OnDestroy {
       label: this.t.gettext('Normal post'),
     },
     { value: TaonCmsContentType.Video, label: this.t.gettext('Video post') },
+    {
+      value: TaonCmsContentType.YoutubeVideo,
+      label: this.t.gettext('YouTube Video'),
+    },
     { value: TaonCmsContentType.Audio, label: this.t.gettext('Audio post') },
     {
       value: TaonCmsContentType.Attachment,
@@ -257,6 +272,8 @@ export class TaonCmsPostComponent implements AfterViewInit, OnDestroy {
     switch (this.draft().type) {
       case TaonCmsContentType.Video:
         return 'video_library';
+      case TaonCmsContentType.YoutubeVideo:
+        return 'smart_display';
       case TaonCmsContentType.Audio:
         return 'audiotrack';
       case TaonCmsContentType.Attachment:
@@ -306,9 +323,28 @@ export class TaonCmsPostComponent implements AfterViewInit, OnDestroy {
     this.mediaAttachments.find(media => media.type === this.draft().type),
   );
 
+  readonly playlistId = signal('');
+
+  readonly playlistImportLoading = signal(false);
+
+  readonly playlistImportProgress = signal(0);
+
+  readonly playlistImportStatus = signal('');
+
+  readonly playlistImportWarning = signal('');
+
+  readonly playlistImportError = signal('');
+
   readonly busy = signal(false);
 
   readonly thumbnailPreviewUrl = signal('');
+
+  readonly youtubePlayerThumbnailUrl = computed(() =>
+    this.draft().thumbnailKey &&
+    !this.draft().thumbnailKey!.startsWith('cms-placeholder:')
+      ? this.thumbnailPreviewUrl()
+      : '',
+  );
 
   readonly thumbnailError = signal('');
 
@@ -1152,6 +1188,336 @@ export class TaonCmsPostComponent implements AfterViewInit, OnDestroy {
       URL.revokeObjectURL(this.thumbnailObjectUrl);
       this.thumbnailObjectUrl = '';
     }
+  }
+  //#endregion
+
+  //#region methods / select youtube video
+  openYoutubeVideoSelector(): void {
+    if (!this.editing() || this.busy() || this.dialogOpen()) {
+      return;
+    }
+    this.dialogOpen.set(true);
+    const ref = this.dialog.open<
+      TaonYoutubeVideoSelectorComponent,
+      TaonYoutubeVideoSelectorData,
+      TaonCmsYoutubeVideoSearchResult
+    >(TaonYoutubeVideoSelectorComponent, {
+      data: { selectedVideoId: this.draft().youtubeVideoId },
+      width: '760px',
+      maxWidth: '95vw',
+      disableClose: true,
+    });
+    ref
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(selection => {
+        this.dialogOpen.set(false);
+        if (selection) {
+          void this.applyYoutubeSelection(selection);
+        }
+      });
+  }
+
+  private async applyYoutubeSelection(
+    selection: TaonCmsYoutubeVideoSearchResult,
+  ): Promise<void> {
+    if (!this.editing() || this.destroyRef.destroyed) {
+      return;
+    }
+    this.updateDraft('youtubeVideoId', selection.videoId);
+    this.updateDraft('youtubeVideoUrl', youtubeWatchUrl(selection.videoId));
+    if (this.mode() === 'add' && !this.draft().title.trim()) {
+      this.updateDraft('title', selection.title);
+    }
+    this.error.set('');
+    if (!this.shouldReplaceYoutubeThumbnail()) {
+      return;
+    }
+    const session = this.editorSession;
+    this.busy.set(true);
+    this.uploading.set(true);
+    this.uploadProgress.set(0);
+    this.thumbnailError.set('');
+    try {
+      const thumbnailKey = await this.uploadYoutubeThumbnail(
+        selection.videoId,
+      );
+      if (session === this.editorSession && !this.destroyRef.destroyed) {
+        this.updateDraft('thumbnailKey', thumbnailKey);
+      } else {
+        try {
+          await this.api.deleteUnattachedMedia(thumbnailKey);
+        } catch (cleanupError: unknown) {
+          console.error(
+            '[taon-cms-post] Unable to clean up stale YouTube thumbnail',
+            thumbnailKey,
+            cleanupError,
+          );
+        }
+      }
+    } catch (error: unknown) {
+      console.error(
+        '[taon-cms-post] Unable to download or upload YouTube thumbnail',
+        selection.videoId,
+        error,
+      );
+      if (session === this.editorSession && !this.destroyRef.destroyed) {
+        this.thumbnailError.set(
+          this.t.gettext(
+            'The YouTube video was selected, but its thumbnail could not be saved.',
+          ),
+        );
+      }
+    } finally {
+      this.busy.set(false);
+      this.uploading.set(false);
+      this.uploadProgress.set(0);
+    }
+  }
+
+  private shouldReplaceYoutubeThumbnail(): boolean {
+    const key = this.draft().thumbnailKey;
+    return !key || key.startsWith('cms-placeholder:');
+  }
+
+  private async uploadYoutubeThumbnail(videoId: string): Promise<string> {
+    const thumbnail = await this.api.getYoutubeThumbnail(videoId);
+    const bytes = Uint8Array.from(
+      atob(thumbnail.base64),
+      character => character.charCodeAt(0),
+    );
+    const extension =
+      thumbnail.contentType === 'image/webp'
+        ? 'webp'
+        : thumbnail.contentType === 'image/png'
+          ? 'png'
+          : 'jpg';
+    const uploaded = await this.api.uploadMedia(
+      new File([bytes], `youtube-${videoId}.${extension}`, {
+        type: thumbnail.contentType,
+      }),
+      percentage => this.uploadProgress.set(percentage),
+    );
+    return uploaded.key;
+  }
+  //#endregion
+
+  //#region methods / youtube playlist import
+  updatePlaylistId(event: Event): void {
+    if (event.target instanceof HTMLInputElement) {
+      this.playlistId.set(event.target.value);
+      this.playlistImportError.set('');
+      this.playlistImportWarning.set('');
+      this.playlistImportStatus.set('');
+    }
+  }
+
+  async getChildrenFromYoutubePlaylist(): Promise<void> {
+    const parent = this.currentPost();
+    const playlistId = parseYoutubePlaylistId(this.playlistId());
+    if (
+      !parent ||
+      parent.type !== TaonCmsContentType.YoutubeVideo ||
+      this.busy() ||
+      this.dialogOpen()
+    ) {
+      return;
+    }
+    const session = this.editorSession;
+    if (!playlistId) {
+      this.playlistImportError.set(
+        this.t.gettext('Enter a valid YouTube playlist ID or URL.'),
+      );
+      return;
+    }
+    this.playlistImportLoading.set(true);
+    this.playlistImportProgress.set(0);
+    this.playlistImportStatus.set('');
+    this.playlistImportWarning.set('');
+    this.playlistImportError.set('');
+    this.busy.set(true);
+    try {
+      const playlist = await this.api.getYoutubePlaylist(playlistId);
+      if (session !== this.editorSession || this.destroyRef.destroyed) {
+        return;
+      }
+      if (!playlist.videos.length) {
+        this.playlistImportError.set(
+          this.t.gettext(
+            'The playlist is empty or no videos are accessible.',
+          ),
+        );
+        return;
+      }
+      if (!playlist.complete && playlist.warning) {
+        this.playlistImportWarning.set(playlist.warning);
+      }
+      const relatedPosts = await firstValueFrom(
+        this.api.listRelatedPosts(parent.id),
+      );
+      if (session !== this.editorSession || this.destroyRef.destroyed) {
+        return;
+      }
+      this.relatedPosts.set(relatedPosts);
+      const existingIds = new Set(
+        relatedPosts
+          .filter(
+            post =>
+              post.type === TaonCmsContentType.YoutubeVideo &&
+              !!post.youtubeVideoId,
+          )
+          .map(post => post.youtubeVideoId!),
+      );
+      let created = 0;
+      let skipped = 0;
+      let failed = 0;
+      for (let index = 0; index < playlist.videos.length; index += 1) {
+        if (session !== this.editorSession || this.destroyRef.destroyed) {
+          return;
+        }
+        const video = playlist.videos[index];
+        if (existingIds.has(video.videoId)) {
+          skipped += 1;
+          this.playlistImportProgress.set(
+            Math.round(((index + 1) / playlist.videos.length) * 100),
+          );
+          continue;
+        }
+        let thumbnailKey = defaultThumbnailKey(TaonCmsContentType.YoutubeVideo);
+        let thumbnailFailed = false;
+        try {
+          thumbnailKey = await this.uploadYoutubeThumbnail(video.videoId);
+          if (session !== this.editorSession || this.destroyRef.destroyed) {
+            await this.api.deleteUnattachedMedia(thumbnailKey);
+            return;
+          }
+        } catch (error: unknown) {
+          console.error(
+            '[taon-cms-post] Unable to download or upload playlist thumbnail',
+            video.videoId,
+            error,
+          );
+          if (session !== this.editorSession || this.destroyRef.destroyed) {
+            return;
+          }
+          thumbnailFailed = true;
+          if (!this.playlistImportWarning()) {
+            this.playlistImportWarning.set(
+              this.t.gettext(
+                'One or more YouTube thumbnails could not be saved; those posts will use the fallback thumbnail.',
+              ),
+            );
+          }
+        }
+        if (session !== this.editorSession || this.destroyRef.destroyed) {
+          return;
+        }
+        try {
+          const result = await this.api.createRelatedYoutubeChild(parent.id, {
+            title: video.title,
+            youtubeVideoId: video.videoId,
+            youtubeVideoUrl: youtubeWatchUrl(video.videoId),
+            thumbnailKey,
+          });
+          if (session !== this.editorSession || this.destroyRef.destroyed) {
+            return;
+          }
+          this.recordYoutubeChildSuccess(result.child, result.parentVersion);
+          if (result.created) {
+            created += 1;
+            existingIds.add(video.videoId);
+          } else {
+            skipped += 1;
+            if (!thumbnailFailed) {
+              try {
+                await this.api.deleteUnattachedMedia(thumbnailKey);
+              } catch (cleanupError: unknown) {
+                console.error(
+                  '[taon-cms-post] Unable to clean up duplicate YouTube thumbnail',
+                  thumbnailKey,
+                  cleanupError,
+                );
+              }
+            }
+          }
+        } catch (error: unknown) {
+          console.error(
+            '[taon-cms-post] Unable to create YouTube playlist child',
+            video.videoId,
+            error,
+          );
+          failed += 1;
+          if (!thumbnailFailed) {
+            try {
+              await this.api.deleteUnattachedMedia(thumbnailKey);
+            } catch (cleanupError: unknown) {
+              console.error(
+                '[taon-cms-post] Unable to clean up YouTube thumbnail',
+                thumbnailKey,
+                cleanupError,
+              );
+            }
+          }
+        } finally {
+          if (session === this.editorSession && !this.destroyRef.destroyed) {
+            this.playlistImportProgress.set(
+              Math.round(((index + 1) / playlist.videos.length) * 100),
+            );
+          }
+        }
+      }
+      const summary = this.t.gettext(
+        'Playlist import finished: [[ created ]] children created, [[ skipped ]] skipped.',
+        { created, skipped },
+      );
+      this.playlistImportStatus.set(
+        failed
+          ? `${summary} ${this.t.gettext('[[ count ]] videos could not be imported.', { count: failed })}`
+          : summary,
+      );
+      if (failed && !this.playlistImportWarning()) {
+        this.playlistImportWarning.set(
+          this.t.gettext(
+            'Some thumbnails or child posts could not be saved. You can retry the import safely.',
+          ),
+        );
+      }
+    } catch (error: unknown) {
+      console.error(
+        '[taon-cms-post] Unable to retrieve YouTube playlist',
+        playlistId,
+        error,
+      );
+      this.playlistImportError.set(
+        this.t.gettext(
+          'The playlist could not be retrieved. It may be private, inaccessible, or temporarily unavailable.',
+        ),
+      );
+    } finally {
+      this.busy.set(false);
+      this.playlistImportLoading.set(false);
+      if (session === this.editorSession && !this.destroyRef.destroyed) {
+        this.loadRelatedPosts();
+      }
+    }
+  }
+
+  private recordYoutubeChildSuccess(
+    child: TaonCmsContentEntity,
+    parentVersion: number,
+  ): void {
+    this.relatedPosts.update(posts =>
+      posts.some(post => post.id === child.id) ? posts : [...posts, child],
+    );
+    this.currentPost.update(post =>
+      post
+        ? ({
+            ...post,
+            version: parentVersion,
+            relatedPosts: this.relatedPosts(),
+          } as TaonCmsContentEntity)
+        : post,
+    );
   }
   //#endregion
 
@@ -2455,6 +2821,10 @@ export class TaonCmsPostComponent implements AfterViewInit, OnDestroy {
       return;
     }
     this.uploadedMediaPreview.set(null);
+    this.playlistImportProgress.set(0);
+    this.playlistImportStatus.set('');
+    this.playlistImportWarning.set('');
+    this.playlistImportError.set('');
     this.updateDraft(media.key, null);
   }
   //#endregion
@@ -2996,6 +3366,8 @@ export class TaonCmsPostComponent implements AfterViewInit, OnDestroy {
       excerpt: post?.excerpt ?? '',
       body: post?.body ?? '',
       videoKey: post?.videoKey ?? null,
+      youtubeVideoId: post?.youtubeVideoId ?? null,
+      youtubeVideoUrl: post?.youtubeVideoUrl ?? null,
       audioKey: post?.audioKey ?? null,
       attachmentKey: post?.attachmentKey ?? null,
       thumbnailKey: post?.thumbnailKey ?? null,

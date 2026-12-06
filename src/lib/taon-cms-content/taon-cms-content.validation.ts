@@ -39,7 +39,7 @@ export function validateContentInput(
     !Object.values(TaonCmsContentType).includes(input.type)
   ) {
     contentError(
-      'type must be normal, video, audio, attachment, or json-table.',
+      'type must be normal, video, youtube-video, audio, attachment, or json-table.',
     );
   }
   for (const field of ['title', 'slug'] as const) {
@@ -53,6 +53,8 @@ export function validateContentInput(
     'body',
     'excerpt',
     'videoKey',
+    'youtubeVideoId',
+    'youtubeVideoUrl',
     'audioKey',
     'attachmentKey',
     'thumbnailKey',
@@ -64,6 +66,28 @@ export function validateContentInput(
     ) {
       contentError(`${field} must be a string or null.`);
     }
+  }
+  if (
+    input.youtubeVideoId !== undefined &&
+    input.youtubeVideoId !== null &&
+    !/^[A-Za-z0-9_-]{11}$/.test(input.youtubeVideoId)
+  ) {
+    contentError('youtubeVideoId must be a valid YouTube video ID.');
+  }
+  if (
+    input.youtubeVideoUrl !== undefined &&
+    input.youtubeVideoUrl !== null &&
+    (typeof input.youtubeVideoId !== 'string' ||
+      input.youtubeVideoUrl !==
+        `https://www.youtube.com/watch?v=${input.youtubeVideoId}`)
+  ) {
+    contentError('youtubeVideoUrl must be the canonical YouTube watch URL.');
+  }
+  if (
+    input.type === TaonCmsContentType.YoutubeVideo &&
+    (!input.youtubeVideoId || !input.youtubeVideoUrl)
+  ) {
+    contentError('YouTube video posts must include a video ID and watch URL.');
   }
   for (const field of ['categoryId', 'authorUserId'] as const) {
     if (input[field] !== undefined && input[field] !== null) {

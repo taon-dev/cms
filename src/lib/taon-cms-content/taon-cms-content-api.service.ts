@@ -16,6 +16,8 @@ import type { TaonCmsContentEntity } from './taon-cms-content.entity';
 import type {
   TaonCmsCreateContent,
   TaonCmsCreateRelatedChildInput,
+  TaonCmsCreateRelatedYoutubeChildInput,
+  TaonCmsCreateRelatedYoutubeChildResult,
   TaonCmsCreateRelatedChildResult,
   TaonCmsPublicVideoChild,
   TaonCmsRestoreContent,
@@ -24,6 +26,9 @@ import type {
   TaonCmsPostVersionKind,
   TaonCmsPostVersionLinks,
   TaonCmsVisibilityConfiguration,
+  TaonCmsYoutubePlaylistResult,
+  TaonCmsYoutubeThumbnail,
+  TaonCmsYoutubeVideoSearchResult,
 } from './taon-cms-content.models';
 
 //#endregion
@@ -318,6 +323,68 @@ export class TaonCmsContentApiService<
         .createRelatedChild(parentId, input)
         .request()
     ).body.json;
+  }
+
+  public async createRelatedYoutubeChild(
+    parentId: number,
+    input: TaonCmsCreateRelatedYoutubeChildInput,
+  ): Promise<TaonCmsCreateRelatedYoutubeChildResult> {
+    const response = await this.taonCmsContentController
+      .createRelatedYoutubeChild(parentId, input)
+      .request();
+    if (response.statusCode >= 400 || !response.body?.json) {
+      throw new Error(
+        response.responseText || 'The YouTube child post could not be created.',
+      );
+    }
+    return response.body.json;
+  }
+
+  public async searchYoutubeVideos(
+    query: string,
+  ): Promise<TaonCmsYoutubeVideoSearchResult[]> {
+    const response = await this.taonCmsContentController
+      .searchYoutubeVideos(query)
+      .request();
+    if (response.statusCode >= 400 || !Array.isArray(response.body?.json)) {
+      throw new Error(response.responseText || 'YouTube search failed.');
+    }
+    return response.body.json;
+  }
+
+  public async getYoutubePlaylist(
+    playlistId: string,
+  ): Promise<TaonCmsYoutubePlaylistResult> {
+    const response = await this.taonCmsContentController
+      .getYoutubePlaylist(playlistId)
+      .request();
+    if (
+      response.statusCode >= 400 ||
+      !response.body?.json ||
+      !Array.isArray(response.body.json.videos)
+    ) {
+      throw new Error(
+        response.responseText || 'The YouTube playlist could not be loaded.',
+      );
+    }
+    return response.body.json;
+  }
+
+  public async getYoutubeThumbnail(
+    videoId: string,
+  ): Promise<TaonCmsYoutubeThumbnail> {
+    const response = await this.taonCmsContentController
+      .getYoutubeThumbnail(videoId)
+      .request();
+    if (
+      response.statusCode >= 400 ||
+      typeof response.body?.json?.base64 !== 'string'
+    ) {
+      throw new Error(
+        response.responseText || 'The YouTube thumbnail could not be loaded.',
+      );
+    }
+    return response.body.json;
   }
 
   //#region API / duplicate content

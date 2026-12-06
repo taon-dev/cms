@@ -58,6 +58,8 @@ export * from './taon-cms-content/taon-cms-content.utils';
 export * from './taon-cms-content/taon-cms-content.validation'; 
 export * from './taon-cms-content/taon-cms-template-variables'; 
 export * from './taon-cms-content/taon-cms-upload-progress'; 
+export * from './taon-cms-content/taon-cms-youtube-fetch'; 
+export * from './taon-cms-content/taon-cms-youtube'; 
 export * from './taon-cms-content-asset/taon-cms-content-asset-api.service'; // @browser
 export * from './taon-cms-content-asset/taon-cms-content-asset.abstract.context'; 
 export * from './taon-cms-content-asset/taon-cms-content-asset.constants'; 
@@ -138,6 +140,8 @@ export * from './taon-posts/taon-cms-post/taon-cms-post.component'; // @browser
 export * from './taon-posts/taon-cms-post/taon-cms-post.models'; 
 export * from './taon-posts/taon-cms-post/taon-cms-post.routes'; // @browser
 export * from './taon-posts/taon-cms-post/taon-cms-thumbnail'; 
+export * from './taon-posts/taon-cms-post/taon-cms-youtube-video.component'; // @browser
+export * from './taon-posts/taon-cms-post/taon-yt-video-selector.component'; // @browser
 export * from './taon-posts/taon-cms-post-details-page/taon-cms-post-details-page.component'; // @browser
 export * from './taon-posts/taon-cms-posts-backoffice/taon-cms-post-table-actions.directive'; // @browser
 export * from './taon-posts/taon-cms-posts-backoffice/taon-cms-posts-backoffice.component'; // @browser

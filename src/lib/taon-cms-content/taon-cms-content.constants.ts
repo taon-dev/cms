@@ -7,6 +7,8 @@ export const TaonCmsContentDefaultsValues = {
   id: void 0,
   type: TaonCmsContentType.Normal,
   videoKey: null,
+  youtubeVideoId: null,
+  youtubeVideoUrl: null,
   audioKey: null,
   attachmentKey: null,
   thumbnailKey: null,

@@ -337,6 +337,66 @@
             <section
               class="related-child-files"
               aria-labelledby="related-child-files-heading">
+              @if (draft().type === contentType.YoutubeVideo) {
+                <h2 id="related-child-files-heading">
+                  {{ t.gettext('Get children from playlist') }}
+                </h2>
+                @if (!currentPost()) {
+                  <p role="note">
+                    {{
+                      t.gettext(
+                        'Please save the post before creating children.'
+                      )
+                    }}
+                  </p>
+                }
+                <mat-form-field appearance="outline">
+                  <mat-label>{{ t.gettext('YouTube playlist ID') }}</mat-label>
+                  <input
+                    matInput
+                    [value]="playlistId()"
+                    [disabled]="!currentPost() || busy() || dialogOpen()"
+                    (input)="updatePlaylistId($event)" />
+                </mat-form-field>
+                <button
+                  mat-flat-button
+                  type="button"
+                  [disabled]="
+                    !currentPost() ||
+                    busy() ||
+                    dialogOpen() ||
+                    !playlistId().trim()
+                  "
+                  (click)="getChildrenFromYoutubePlaylist()">
+                  {{ t.gettext('Get children from playlist') }}
+                </button>
+                @if (playlistImportLoading()) {
+                  <mat-progress-bar
+                    mode="determinate"
+                    [value]="playlistImportProgress()"
+                    [attr.aria-label]="
+                      t.gettext('Playlist import progress')
+                    " />
+                  <p role="status">
+                    {{
+                      t.gettext('Importing playlist... [[ progress ]]%', {
+                        progress: playlistImportProgress(),
+                      })
+                    }}
+                  </p>
+                }
+                @if (playlistImportStatus()) {
+                  <p role="status">{{ playlistImportStatus() }}</p>
+                }
+                @if (playlistImportWarning()) {
+                  <p role="alert">{{ playlistImportWarning() }}</p>
+                }
+                @if (playlistImportError()) {
+                  <p class="error" role="alert">
+                    {{ playlistImportError() }}
+                  </p>
+                }
+              } @else {
               <h2 id="related-child-files-heading">
                 {{ t.gettext('Create related children from files') }}
               </h2>
@@ -464,8 +524,48 @@
                   {{ t.gettext('Cancel upload') }}
                 </button>
               }
+              }
             </section>
           </mat-card>
+          @if (draft().type === contentType.YoutubeVideo) {
+            <mat-card class="post-setting-card">
+              <section
+                class="youtube-video-selection"
+                aria-labelledby="youtube-video-heading">
+                <h2 id="youtube-video-heading">
+                  {{ t.gettext('YouTube Video') }}
+                </h2>
+                @if (draft().youtubeVideoId; as videoId) {
+                  <taon-cms-youtube-video
+                    [videoId]="videoId"
+                    [title]="draft().title || t.gettext('YouTube video')"
+                    [thumbnailUrl]="youtubePlayerThumbnailUrl()" />
+                  <p>
+                    <a
+                      [href]="draft().youtubeVideoUrl"
+                      target="_blank"
+                      rel="noopener">
+                      {{ draft().youtubeVideoUrl }}
+                    </a>
+                  </p>
+                } @else {
+                  <p>{{ t.gettext('No YouTube video selected.') }}</p>
+                }
+                <button
+                  mat-button
+                  type="button"
+                  [disabled]="busy() || dialogOpen()"
+                  (click)="openYoutubeVideoSelector()">
+                  {{ draft().youtubeVideoId
+                    ? t.gettext('Replace YouTube video')
+                    : t.gettext('Select YouTube video') }}
+                </button>
+                @if (thumbnailError()) {
+                  <p class="error" role="alert">{{ thumbnailError() }}</p>
+                }
+              </section>
+            </mat-card>
+          }
           @if (mediaAttachment(); as media) {
             <mat-card class="post-setting-card">
               <section
@@ -1232,7 +1332,9 @@
       </mat-tab>
     </mat-tab-group>
   } @else if (currentPost(); as post) {
-    @if (thumbnailPreviewUrl()) {
+    @if (
+      post.type !== contentType.YoutubeVideo && thumbnailPreviewUrl()
+    ) {
       <img
         class="thumbnail-preview"
         [src]="thumbnailPreviewUrl()"
@@ -1244,6 +1346,12 @@
     <h1 class="post-title">{{ post.title }}</h1>
     @if (post.excerpt) {
       <p class="post-excerpt">{{ post.excerpt }}</p>
+    }
+    @if (post.type === contentType.YoutubeVideo && post.youtubeVideoId) {
+      <taon-cms-youtube-video
+        [videoId]="post.youtubeVideoId"
+        [title]="post.title"
+        [thumbnailUrl]="youtubePlayerThumbnailUrl()" />
     }
     @if (post.type === contentType.JsonTable) {
       <taon-spreadsheet-table

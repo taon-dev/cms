@@ -1,0 +1,13 @@
+msgid ""
+msgstr ""
+"Language: de-DE\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-youtube-video.component.ts:35
+msgid "Play video: [[ title ]]"
+msgstr "Video abspielen: [[ title ]]"
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-youtube-video.component.ts:41
+msgid "Play video"
+msgstr "Video abspielen"

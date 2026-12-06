@@ -3,7 +3,12 @@ import { Translation } from '@taon-dev/i18n/src';
 import { Taon } from 'taon/src';
 
 import { TaonCmsContentApiService } from '../../taon-cms-content/taon-cms-content-api.service';
+import { TaonCmsContentType } from '../../taon-cms-content/taon-cms-content.models';
 import type { TaonCmsContentEntity } from '../../taon-cms-content/taon-cms-content.entity';
+import {
+  parseYoutubeVideoId,
+  youtubeThumbnailUrl,
+} from '../../taon-cms-content/taon-cms-youtube';
 import { defaultThumbnailUrl } from './taon-cms-thumbnail';
 
 const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
@@ -33,17 +38,24 @@ export class TaonCmsPostThumbnailComponent {
 
   constructor() {
     effect(onCleanup => {
-      const key = this.post().thumbnailKey;
+      const post = this.post();
+      const key = post.thumbnailKey;
+      const videoId =
+        post.type === TaonCmsContentType.YoutubeVideo && post.youtubeVideoId
+          ? parseYoutubeVideoId(post.youtubeVideoId)
+          : null;
+      const fallback = videoId ? youtubeThumbnailUrl(videoId) : '';
       let active = true;
       onCleanup(() => { active = false; });
       this.url.set('');
       this.error.set('');
       if (!key) {
+        this.url.set(fallback);
         return;
       }
       const placeholder = defaultThumbnailUrl(key);
       if (placeholder) {
-        this.url.set(placeholder);
+        this.url.set(fallback || placeholder);
         return;
       }
       void this.taonCmsContentApiService.getAssetUrl(key)
@@ -55,7 +67,11 @@ export class TaonCmsPostThumbnailComponent {
         .catch((error: unknown) => {
           console.error('[taon-cms-post-thumbnail] Unable to load thumbnail', error);
           if (active) {
-            this.error.set(this.t.gettext('The thumbnail could not be loaded.'));
+            if (fallback) {
+              this.url.set(fallback);
+            } else {
+              this.error.set(this.t.gettext('The thumbnail could not be loaded.'));
+            }
           }
         });
     });

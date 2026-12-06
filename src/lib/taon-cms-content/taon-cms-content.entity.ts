@@ -116,6 +116,16 @@ export class TaonCmsContentEntity extends TaonBaseEntity<TaonCmsContentEntity> {
   //#region @websql
   @Column({ type: 'varchar', nullable: true })
   //#endregion
+  youtubeVideoId: string | null = null;
+
+  //#region @websql
+  @Column({ type: 'varchar', nullable: true })
+  //#endregion
+  youtubeVideoUrl: string | null = null;
+
+  //#region @websql
+  @Column({ type: 'varchar', nullable: true })
+  //#endregion
   audioKey: string | null = null;
 
   //#region @websql

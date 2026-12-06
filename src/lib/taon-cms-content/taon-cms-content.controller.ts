@@ -34,8 +34,13 @@ import { TaonCmsContentEntity } from './taon-cms-content.entity';
 import type {
   TaonCmsCreateContent,
   TaonCmsCreateRelatedChildInput,
+  TaonCmsCreateRelatedYoutubeChildInput,
+  TaonCmsCreateRelatedYoutubeChildResult,
   TaonCmsCreateRelatedChildResult,
   TaonCmsPublicVideoChild,
+  TaonCmsYoutubePlaylistResult,
+  TaonCmsYoutubeThumbnail,
+  TaonCmsYoutubeVideoSearchResult,
   TaonCmsRestoreContent,
   TaonCmsUpdateContent,
   TaonCmsPermissionConfiguration,
@@ -54,6 +59,17 @@ import {
   parseSpreadsheetDocument,
   TAON_SPREADSHEET_MAX_BYTES,
 } from '../taon-spreadsheet-table/taon-spreadsheet-table.utils';
+import {
+  getYoutubePlaylist,
+  getYoutubeThumbnail,
+  searchYoutubeVideos,
+} from './taon-cms-youtube-fetch'; // @backend
+import {
+  parseYoutubePlaylistId,
+  parseYoutubeVideoId,
+  youtubeThumbnailUrl,
+  youtubeWatchUrl,
+} from './taon-cms-youtube';
 //#endregion
 
 @TaonController<TaonCmsContentController>({
@@ -69,6 +85,10 @@ import {
     'getPublicVideoChildrenBySlug',
     'createContent',
     'createRelatedChild',
+    'createRelatedYoutubeChild',
+    'searchYoutubeVideos',
+    'getYoutubePlaylist',
+    'getYoutubeThumbnail',
     'duplicateContent',
     'permanentlyDeleteContent',
     'updateContent',
@@ -529,19 +549,22 @@ export class TaonCmsContentController extends TaonBaseCrudController<TaonCmsCont
         await this.taonCmsContentRepository.listPublicVideoChildren(parent.id);
       const publicVideos: TaonCmsPublicVideoChild[] = [];
       for (const child of children) {
-        if (!child.videoKey) {
+        const isYoutubeVideo =
+          child.type === TaonCmsContentType.YoutubeVideo;
+        if (isYoutubeVideo ? !child.youtubeVideoId : !child.videoKey) {
           continue;
         }
         if (
+          !isYoutubeVideo &&
           !(await this.taonCmsContentStorageController.isPublicMediaObject(
-            child.videoKey,
+            child.videoKey!,
           ))
         ) {
           continue;
         }
-        const fallbackThumbnail = defaultThumbnailUrl(
-          defaultThumbnailKey(child.type),
-        );
+        const fallbackThumbnail = isYoutubeVideo
+          ? youtubeThumbnailUrl(child.youtubeVideoId!)
+          : (defaultThumbnailUrl(defaultThumbnailKey(child.type)) ?? '');
         const posterUrl =
           child.thumbnailKey &&
           !child.thumbnailKey.startsWith('cms-placeholder:') &&
@@ -553,22 +576,80 @@ export class TaonCmsContentController extends TaonBaseCrudController<TaonCmsCont
                 key: child.thumbnailKey,
                 private: false,
               })
-            : (fallbackThumbnail ?? '');
+            : fallbackThumbnail;
         publicVideos.push({
           slug: child.slug,
           title: child.title,
           excerpt: child.excerpt,
-          videoUrl:
-            this.taonCmsContentStorageController.buildStorageDownloadUrl({
-              req,
-              key: child.videoKey,
-              private: false,
-            }),
+          videoUrl: isYoutubeVideo
+            ? youtubeWatchUrl(child.youtubeVideoId!)
+            : this.taonCmsContentStorageController.buildStorageDownloadUrl({
+                req,
+                key: child.videoKey!,
+                private: false,
+              }),
           posterUrl,
+          ...(isYoutubeVideo
+            ? { youtubeVideoId: child.youtubeVideoId! }
+            : {}),
         });
       }
       return publicVideos;
     };
+    //#endregion
+  }
+  //#endregion
+
+  @GET()
+  searchYoutubeVideos(
+    @Query('query') query: string,
+  ): Taon.Response<TaonCmsYoutubeVideoSearchResult[]> {
+    //#region @backendFunc
+    return async () => searchYoutubeVideos(query);
+    //#endregion
+    //#region @websqlFunc
+    return async () =>
+      contentError('YouTube search requires the Node.js backend.', 501);
+    //#endregion
+  }
+  //#endregion
+
+  @GET()
+  getYoutubePlaylist(
+    @Query('playlistId') playlistId: string,
+  ): Taon.Response<TaonCmsYoutubePlaylistResult> {
+    //#region @backendFunc
+    return async () => {
+      const id = parseYoutubePlaylistId(playlistId ?? '');
+      if (!id) {
+        contentError('The YouTube playlist ID or URL is invalid.');
+      }
+      return getYoutubePlaylist(id);
+    };
+    //#endregion
+    //#region @websqlFunc
+    return async () =>
+      contentError('YouTube playlists require the Node.js backend.', 501);
+    //#endregion
+  }
+  //#endregion
+
+  @GET()
+  getYoutubeThumbnail(
+    @Query('videoId') videoId: string,
+  ): Taon.Response<TaonCmsYoutubeThumbnail> {
+    //#region @backendFunc
+    return async () => {
+      const id = parseYoutubeVideoId(videoId ?? '');
+      if (!id) {
+        contentError('The YouTube video ID is invalid.');
+      }
+      return getYoutubeThumbnail(id);
+    };
+    //#endregion
+    //#region @websqlFunc
+    return async () =>
+      contentError('YouTube thumbnails require the Node.js backend.', 501);
     //#endregion
   }
   //#endregion
@@ -631,6 +712,48 @@ export class TaonCmsContentController extends TaonBaseCrudController<TaonCmsCont
         }
       }
       return this.taonCmsContentRepository.createRelatedChild(parentId, input);
+    };
+    //#endregion
+  }
+  //#endregion
+
+  @POST()
+  createRelatedYoutubeChild(
+    @Query('parentId') parentId: number,
+    @Body() input: TaonCmsCreateRelatedYoutubeChildInput,
+  ): Taon.Response<TaonCmsCreateRelatedYoutubeChildResult> {
+    //#region @websqlFunc
+    return async () => {
+      if (!input || typeof input !== 'object') {
+        contentError('The YouTube child post input is invalid.');
+      }
+      const videoId = parseYoutubeVideoId(input.youtubeVideoId ?? '');
+      if (
+        !videoId ||
+        input.youtubeVideoUrl !==
+          `https://www.youtube.com/watch?v=${videoId}`
+      ) {
+        contentError('The YouTube child video selection is invalid.');
+      }
+      if (
+        typeof input.thumbnailKey !== 'string' ||
+        !input.thumbnailKey.trim() ||
+        input.thumbnailKey.length > 1024
+      ) {
+        contentError('The YouTube child thumbnail key is invalid.');
+      }
+      if (
+        !input.thumbnailKey.startsWith('cms-placeholder:') &&
+        !(await this.taonCmsContentStorageController.isMediaObjectAvailable(
+          input.thumbnailKey,
+        ))
+      ) {
+        contentError('The YouTube child thumbnail was not found.', 404);
+      }
+      return this.taonCmsContentRepository.createRelatedYoutubeChild(
+        parentId,
+        input,
+      );
     };
     //#endregion
   }

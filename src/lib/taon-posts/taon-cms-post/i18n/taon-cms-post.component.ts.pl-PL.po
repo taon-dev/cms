@@ -4,288 +4,324 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:198
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:207
 msgid "A short introduction..."
 msgstr "Krótkie wprowadzenie..."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:202
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:211
 msgid "Title"
 msgstr "Tytuł"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:204
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:213
 msgid "Visibility inherited from parent"
 msgstr "Widoczność odziedziczona po wpisie nadrzędnym"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:209
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:218
 msgid "Tell your story..."
 msgstr "Opowiedz swoją historię..."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:236
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:247
 msgid "Normal post"
 msgstr "Zwykły wpis"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:238
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:249
 msgid "Video post"
 msgstr "Wpis wideo"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:239
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:252
+msgid "YouTube Video"
+msgstr "Wideo YouTube"
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:254
 msgid "Audio post"
 msgstr "Wpis audio"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:242
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:257
 msgid "Attachment post"
 msgstr "Wpis z załącznikiem"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:246
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:261
 msgid "JSON Table post"
 msgstr "Wpis tabeli JSON"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:275
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:292
 msgid "Video Attachment"
 msgstr "Załącznik wideo"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:276
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:293
 msgid "Upload video"
 msgstr "Prześlij wideo"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:282
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:299
 msgid "Audio Attachment"
 msgstr "Załącznik audio"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:283
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:300
 msgid "Upload audio"
 msgstr "Prześlij audio"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:289
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:306
 msgid "File Attachment"
 msgstr "Załącznik pliku"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:290
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:307
 msgid "Upload file"
 msgstr "Prześlij plik"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:581
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:617
 msgid "Status: Published"
 msgstr "Status: Opublikowany"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:583
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:619
 msgid "Status: Archived"
 msgstr "Status: Zarchiwizowany"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:585
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:621
 msgid "Status: Draft"
 msgstr "Status: Szkic"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:690
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:726
 msgid "Post body"
 msgstr "Treść wpisu"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:802
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:838
 msgid "The thumbnail could not be loaded."
 msgstr "Nie udało się wczytać miniatury."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:891
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:927
 msgid "Media preview could not be loaded. Please reopen the editor to try again."
 msgstr "Nie udało się załadować podglądu multimediów. Otwórz ponownie edytor, aby spróbować jeszcze raz."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:963
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:999
 msgid "Categories and tags could not be loaded. Please try again."
 msgstr "Nie udało się wczytać kategorii i tagów. Spróbuj ponownie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1055
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1091
 msgid "The category could not be created. Please try again."
 msgstr "Nie udało się utworzyć kategorii. Spróbuj ponownie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1058
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1094
 msgid "The tag could not be created. Please try again."
 msgstr "Nie udało się utworzyć tagu. Spróbuj ponownie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1092
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1128
 msgid "Please select an image for the thumbnail."
 msgstr "Wybierz obraz miniatury."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1107
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1143
 msgid "The thumbnail could not be uploaded. Please try again."
 msgstr "Nie udało się przesłać miniatury. Spróbuj ponownie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1180
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1266
+msgid "The YouTube video was selected, but its thumbnail could not be saved."
+msgstr "Film YouTube został wybrany, ale nie udało się zapisać jego miniatury."
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1329
+msgid "Enter a valid YouTube playlist ID or URL."
+msgstr "Wprowadź prawidłowy identyfikator playlisty YouTube lub adres URL."
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1346
+msgid "The playlist is empty or no videos are accessible."
+msgstr "Playlista jest pusta lub żadne filmy nie są dostępne."
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1406
+msgid "One or more YouTube thumbnails could not be saved; those posts will use the fallback thumbnail."
+msgstr "Nie udało się zapisać co najmniej jednej miniatury YouTube; te wpisy użyją miniatury zastępczej."
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1469
+msgid "Playlist import finished: [[ created ]] children created, [[ skipped ]] skipped."
+msgstr "Import playlisty zakończony: utworzono [[ created ]] wpisów potomnych, pominięto [[ skipped ]]."
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1475
+msgid "[[ count ]] videos could not be imported."
+msgstr "Nie udało się zaimportować [[ count ]] filmów."
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1480
+msgid "Some thumbnails or child posts could not be saved. You can retry the import safely."
+msgstr "Nie udało się zapisać niektórych miniatur lub wpisów potomnych. Możesz bezpiecznie ponowić import."
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1492
+msgid "The playlist could not be retrieved. It may be private, inaccessible, or temporarily unavailable."
+msgstr "Nie można pobrać playlisty. Może być prywatna, niedostępna lub tymczasowo niedostępna."
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1546
 msgid "Related posts could not be loaded. Please try again."
 msgstr "Nie udało się załadować powiązanych wpisów. Spróbuj ponownie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1211
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1577
 msgid "The parent post could not be loaded. Please retry."
 msgstr "Nie udało się załadować wpisu nadrzędnego. Spróbuj ponownie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1250
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1616
 msgid "The post visibility could not be verified."
 msgstr "Nie udało się zweryfikować widoczności wpisu."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1286
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1652
 msgid "Post version links could not be loaded. Please retry."
 msgstr "Nie udało się załadować powiązań wersji wpisu. Spróbuj ponownie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1336
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1702
 msgid "The parent post could not be removed. Please try again."
 msgstr "Nie udało się usunąć powiązania z wpisem nadrzędnym. Spróbuj ponownie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1447
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1813
 msgid "The parent post could not be changed. Please try again."
 msgstr "Nie udało się zmienić wpisu nadrzędnego. Spróbuj ponownie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1520
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1886
 msgid "Select the public version post"
 msgstr "Wybierz wpis jako publiczną wersję"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1521
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1887
 msgid "Select the private version post"
 msgstr "Wybierz wpis jako prywatną wersję"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1522
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1888
 msgid "Link post version"
 msgstr "Połącz wersję wpisu"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1523
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1889
 msgid "Post version"
 msgstr "Wersja wpisu"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1524
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1890
 msgid "Select an eligible post version."
 msgstr "Wybierz wpis odpowiedni dla tej wersji."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1563
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1929
 msgid "The post version could not be linked. Reload the post and try again."
 msgstr "Nie udało się połączyć wersji wpisu. Wczytaj ponownie wpis i spróbuj jeszcze raz."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1605
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1971
 msgid "The post version could not be removed. Reload the post and try again."
 msgstr "Nie udało się usunąć powiązania wersji wpisu. Wczytaj ponownie wpis i spróbuj jeszcze raz."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1638
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2004
 msgid "Application hooks could not be loaded. Please try again."
 msgstr "Nie udało się załadować hooków aplikacji. Spróbuj ponownie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1695
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2061
 msgid "Permissions could not be loaded. Please try again."
 msgstr "Nie udało się załadować uprawnień. Spróbuj ponownie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1768
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2134
 msgid "Available permissions could not be loaded. Please try again."
 msgstr "Nie udało się załadować dostępnych uprawnień. Spróbuj ponownie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:1919
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2285
 msgid "Unable to read the selected files."
 msgstr "Nie udało się odczytać wybranych plików."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2137
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2503
 msgid "Upload cancelled. No child post was created."
 msgstr "Przesyłanie anulowane. Nie utworzono wpisu podrzędnego."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2142
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2508
 msgid "The creation result could not be verified; retrying will not duplicate an existing child."
 msgstr "Nie udało się zweryfikować wyniku tworzenia. Ponowna próba nie zduplikuje istniejącego wpisu potomnego."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2284
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2650
 msgid "An uploaded file is still linked to a post and was not deleted."
 msgstr "Przesłany plik jest nadal powiązany z wpisem i nie został usunięty."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2297
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2663
 msgid "An uploaded file could not be cleaned up."
 msgstr "Nie udało się usunąć przesłanego pliku."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2330
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2696
 msgid "Unable to read the selected media file."
 msgstr "Nie można odczytać wybranego pliku multimedialnego."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2393
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2759
 msgid "The video was uploaded, but its thumbnail could not be generated. Upload a thumbnail or apply a default placeholder."
 msgstr "Wideo zostało przesłane, ale nie udało się wygenerować miniatury. Prześlij miniaturę lub użyj domyślnego obrazu zastępczego."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2403
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2769
 msgid "The media upload was cancelled."
 msgstr "Przesyłanie multimediów zostało anulowane."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2408
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2774
 msgid "The media could not be uploaded. Please try again."
 msgstr "Nie udało się przesłać multimediów. Spróbuj ponownie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2437
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2803
 msgid "The file \"[[ fileName ]]\" is too large. The maximum upload size is 1 GB."
 msgstr ""
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2575
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2637
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2945
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3007
 msgid "A title and slug are required."
 msgstr "Wymagane są tytuł i slug."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2614
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2984
 msgid "Change post status"
 msgstr "Zmień status wpisu"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2616
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2986
 msgid "Published"
 msgstr "Opublikowany"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2617
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2987
 msgid "Draft"
 msgstr "Szkic"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2618
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2988
 msgid "Archived"
 msgstr "Zarchiwizowany"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2679
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3049
 msgid "this post"
 msgstr "ten wpis"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2762
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3132
 msgid "Permanently delete post?"
 msgstr "Trwale usunąć wpis?"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2763
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3133
 msgid "Archive post?"
 msgstr "Zarchiwizować wpis?"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2765
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3135
 msgid "This permanently deletes the post and its assets. This action cannot be undone."
 msgstr "Ta operacja trwale usuwa wpis i jego zasoby. Nie można jej cofnąć."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2768
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3138
 msgid "This archives the post. It can be restored from its revisions."
 msgstr "Ta operacja archiwizuje wpis. Można go przywrócić z jednej z jego wersji."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2772
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3142
 msgid "Permanently delete"
 msgstr "Usuń trwale"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2773
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3143
 msgid "Delete"
 msgstr "Usuń"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2802
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3172
 msgid "The post could not be permanently deleted. Please refresh before retrying."
 msgstr "Nie udało się trwale usunąć wpisu. Odśwież stronę przed ponowną próbą."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2840
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3210
 msgid "Duplicate post"
 msgstr "Duplikuj wpis"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2844
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3214
 msgid "Duplicate only this post"
 msgstr "Duplikuj tylko ten wpis"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2848
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3218
 msgid "Duplicate this post and its children"
 msgstr "Duplikuj ten wpis i jego wpisy podrzędne"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2874
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2898
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3244
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3268
 msgid "The post could not be duplicated. Please try again."
 msgstr "Nie udało się zduplikować wpisu. Spróbuj ponownie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:2932
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3302
 msgid "No post is loaded."
 msgstr "Żaden wpis nie jest załadowany."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3108
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.ts:3480
 msgid "The post could not be saved. Check the slug and your connection. If another user changed it, close and reopen the post before retrying."
 msgstr "Nie udało się zapisać wpisu. Sprawdź slug i połączenie. Jeśli inny użytkownik go zmienił, zamknij wpis i otwórz go ponownie przed ponowną próbą."

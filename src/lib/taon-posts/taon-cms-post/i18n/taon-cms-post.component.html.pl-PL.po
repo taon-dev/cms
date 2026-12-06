@@ -137,366 +137,409 @@ msgstr "Wymagane z aplikacji"
 msgid "SETTINGS"
 msgstr "USTAWIENIA"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:341
-msgid "Create related children from files"
-msgstr "Twórz powiązane wpisy potomne z plików"
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:342
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:371
+msgid "Get children from playlist"
+msgstr "Utwórz wpisy potomne z playlisty"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:345
 #: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:346
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:405
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:347
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:406
 msgid "Please save the post before creating children."
 msgstr "Zapisz wpis przed utworzeniem wpisów potomnych."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:353
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:354
+msgid "YouTube playlist ID"
+msgstr "ID playlisty YouTube"
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:377
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:378
+msgid "Playlist import progress"
+msgstr "Postęp importowania playlisty"
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:381
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:382
+msgid "Importing playlist... [[ progress ]]%"
+msgstr "Importowanie playlisty... [[ progress ]]%"
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:401
+msgid "Create related children from files"
+msgstr "Twórz powiązane wpisy potomne z plików"
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:413
 msgid "Child title prefix"
 msgstr "Prefiks tytułu wpisów potomnych"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:373
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:433
 msgid "Choose files"
 msgstr "Wybierz pliki"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:387
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:388
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:447
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:448
 msgid "Overall child creation progress"
 msgstr "Łączny postęp tworzenia wpisów potomnych"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:391
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:392
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:451
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:452
 msgid "overall progress"
 msgstr "łączny postęp"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:408
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:409
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:468
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:469
 msgid "Progress for [[ fileName ]]"
 msgstr "Postęp dla [[ fileName ]]"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:416
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:476
 msgid "Processing..."
 msgstr "Przetwarzanie..."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:418
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:478
 msgid "Child created."
 msgstr "Wpis potomny został utworzony."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:433
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:493
 msgid "Waiting to upload."
 msgstr "Oczekiwanie na przesłanie."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:439
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:440
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:499
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:500
 msgid "Remove file [[ fileName ]]"
 msgstr "Usuń plik [[ fileName ]]"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:457
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:517
 msgid "Upload and Create Children"
 msgstr "Prześlij i utwórz wpisy potomne"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:464
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:484
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:524
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:584
 msgid "Cancel upload"
 msgstr "Anuluj przesyłanie"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:479
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:536
+msgid "YouTube Video"
+msgstr "Wideo YouTube"
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:541
+msgid "YouTube video"
+msgstr "Film YouTube"
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:552
+msgid "No YouTube video selected."
+msgstr "Nie wybrano filmu YouTube."
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:559
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:560
+msgid "Replace YouTube video"
+msgstr "Zastąp film YouTube"
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:559
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:561
+msgid "Select YouTube video"
+msgstr ""
+
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:579
 msgid "Media upload progress"
 msgstr "Postęp przesyłania multimediów"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:490
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:590
 msgid "Loading media preview..."
 msgstr "Ładowanie podglądu multimediów..."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:505
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1280
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:506
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:605
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1388
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:606
 msgid "Your browser does not support video playback."
 msgstr "Twoja przeglądarka nie obsługuje odtwarzania wideo."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:516
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1293
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:517
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:616
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1401
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:617
 msgid "Your browser does not support audio playback."
 msgstr "Twoja przeglądarka nie obsługuje odtwarzania dźwięku."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:526
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1297
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:527
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1298
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:626
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1405
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:627
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1406
 msgid "Attached file: [[ fileName ]]"
 msgstr "Załączony plik: [[ fileName ]]"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:535
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1306
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:635
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1414
 msgid "Download or open"
 msgstr "Pobierz lub otwórz"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:551
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:651
 msgid "Replace"
 msgstr "Zastąp"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:558
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:658
 msgid "Remove"
 msgstr "Usuń"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:583
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:683
 msgid "Thumbnail"
 msgstr "Miniatura"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:588
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1239
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:688
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1341
 msgid "Post thumbnail"
 msgstr "Miniatura wpisu"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:590
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:690
 msgid "No thumbnail selected."
 msgstr "Nie wybrano miniatury."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:608
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:708
 msgid "Upload Thumbnail"
 msgstr "Prześlij miniaturę"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:615
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:715
 msgid "Apply Default Placeholder"
 msgstr "Użyj domyślnego obrazu zastępczego"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:624
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:724
 msgid "Category / Tags"
 msgstr "Kategoria / tagi"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:627
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:727
 msgid "Loading categories and tags..."
 msgstr "Ładowanie kategorii i tagów..."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:637
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:793
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:885
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1046
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1130
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1169
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:737
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:893
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:985
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1146
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1230
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1269
 msgid "Try again"
 msgstr "Spróbuj jeszcze raz."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:641
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:741
 msgid "Category"
 msgstr "Kategoria"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:651
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:652
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:751
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:752
 msgid "None"
 msgstr "Brak"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:661
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:761
 msgid "Tags"
 msgstr "Tagi"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:662
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:762
 msgid "Selected tags"
 msgstr ""
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:672
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:673
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:772
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:773
 msgid "Remove tag [[ name ]]"
 msgstr "Usuń tag [[ name ]]"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:681
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:781
 msgid "Search tags"
 msgstr "Szukaj tagów"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:689
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:717
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:789
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:817
 msgid "Add tag"
 msgstr "Dodaj tag"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:710
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:810
 msgid "Add category"
 msgstr "Dodaj kategorię"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:726
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:826
 msgid "Parent Post"
 msgstr "Wpis nadrzędny"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:728
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:828
 msgid "Loading parent post..."
 msgstr "Ładowanie wpisu nadrzędnego..."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:750
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:850
 msgid "Remove from parent"
 msgstr "Usuń z wpisu nadrzędnego"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:753
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:853
 msgid "No parent added"
 msgstr "Nie dodano wpisu nadrzędnego"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:761
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:861
 msgid "Add as a child"
 msgstr "Dodaj jako wpis podrzędny"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:763
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:764
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:863
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:864
 msgid "Add as a child (disabled — please save the post first)"
 msgstr "Dodaj jako wpis podrzędny (niedostępne — najpierw zapisz wpis)"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:778
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:878
 msgid "Related posts"
 msgstr "Powiązane wpisy"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:781
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:881
 msgid "Loading related posts..."
 msgstr "Ładowanie powiązanych wpisów..."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:808
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:809
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:908
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:909
 msgid "Reorder related post [[ title ]]"
 msgstr "Zmień kolejność powiązanego wpisu [[ title ]]"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:827
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:828
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:927
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:928
 msgid "Remove related post [[ title ]]"
 msgstr "Usuń powiązany wpis [[ title ]]"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:838
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:938
 msgid "No related posts yet."
 msgstr "Brak powiązanych wpisów."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:846
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:946
 msgid "Add related post"
 msgstr "Dodaj powiązany wpis"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:853
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:953
 msgid "Apply visibility to related posts"
 msgstr "Zastosuj widoczność do powiązanych wpisów"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:862
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:962
 msgid "Post versions"
 msgstr "Wersje wpisu"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:866
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:867
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:966
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:967
 msgid "Save the post first to manage version links."
 msgstr "Najpierw zapisz wpis, aby zarządzać powiązaniami wersji."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:872
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:972
 msgid "Loading post versions..."
 msgstr "Ładowanie wersji wpisu..."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:889
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:989
 msgid "Public post version"
 msgstr "Publiczna wersja wpisu"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:906
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1006
 msgid "Replace public version"
 msgstr "Zastąp publiczną wersję"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:913
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1013
 msgid "Remove public version"
 msgstr "Usuń publiczną wersję"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:917
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:935
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:983
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1001
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:918
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:936
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:984
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1002
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1017
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1035
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1083
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1101
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1018
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1036
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1084
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1102
 msgid "Version editing is disabled for the current post status."
 msgstr "Edycja wersji jest wyłączona dla bieżącego statusu wpisu."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:926
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1026
 msgid "No public post version linked."
 msgstr "Nie powiązano publicznej wersji wpisu."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:950
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1050
 msgid "Add public post version"
 msgstr "Dodaj publiczną wersję wpisu"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:955
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1055
 msgid "Private post version"
 msgstr "Prywatna wersja wpisu"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:972
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1072
 msgid "Replace private version"
 msgstr "Zastąp prywatną wersję"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:979
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1079
 msgid "Remove private version"
 msgstr "Usuń prywatną wersję"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:992
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1092
 msgid "No private post version linked."
 msgstr "Nie powiązano prywatnej wersji wpisu."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1016
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1116
 msgid "Add private post version"
 msgstr "Dodaj prywatną wersję wpisu"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1029
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1129
 msgid "Hooks"
 msgstr "Hooki"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1033
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1133
 msgid "Loading application hooks..."
 msgstr "Ładowanie hooków aplikacji..."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1053
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1153
 msgid "Use as application hook"
 msgstr "Użyj jako hooka aplikacji"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1059
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1159
 msgid "Application Hook"
 msgstr "Hook aplikacji"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1079
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1080
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1179
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1180
 msgid "(in use by post # [[ postId ]])"
 msgstr "(używany przez wpis # [[ postId ]])"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1087
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1088
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1187
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1188
 msgid "No application hooks configured"
 msgstr "Nie skonfigurowano hooków aplikacji"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1103
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1203
 msgid "Permissions"
 msgstr "Uprawnienia"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1107
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1108
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1207
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1208
 msgid "Permissions are inherited from # [[ postId ]] - [[ title ]]. Edit the source post to change them."
 msgstr "Uprawnienia są dziedziczone z wpisu # [[ postId ]] - [[ title ]]. Edytuj wpis źródłowy, aby je zmienić."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1117
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1217
 msgid "Loading assigned permissions..."
 msgstr "Ładowanie przypisanych uprawnień..."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1140
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1141
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1240
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1241
 msgid "Remove permission [[ name ]]"
 msgstr "Usuń uprawnienie [[ name ]]"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1153
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1253
 msgid "No permissions assigned."
 msgstr "Nie przypisano żadnych uprawnień."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1177
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1277
 msgid "Permission"
 msgstr "Uprawnienie"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1199
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1200
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1299
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1300
 msgid "No permissions available"
 msgstr "Brak dostępnych uprawnień"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1216
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1316
 msgid "Assign permission"
 msgstr "Przypisz uprawnienie"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1226
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1326
 msgid "Apply permissions to related posts"
 msgstr "Zastosuj uprawnienia do powiązanych wpisów"
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1261
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1369
 msgid "Loading media..."
 msgstr "Ładowanie multimediów..."
 
-#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1318
+#: src/lib/taon-posts/taon-cms-post/taon-cms-post.component.html:1426
 msgid "No post is loaded."
 msgstr "Żaden wpis nie jest załadowany."
 

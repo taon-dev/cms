@@ -1,0 +1,65 @@
+.youtube-selector {
+  display: grid;
+  gap: 1rem;
+  max-height: 85vh;
+  min-width: min(42rem, 85vw);
+  overflow: auto;
+  padding: 1rem;
+}
+
+.search-row,
+footer {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.search-row mat-form-field {
+  flex: 1;
+}
+
+.results {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  max-height: 17rem;
+  overflow: auto;
+}
+
+.result {
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.result.selected {
+  border-color: currentColor;
+}
+
+.result img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  width: 100%;
+}
+
+.direct-entry {
+  border-top: 1px solid rgb(0 0 0 / 12%);
+  padding-top: 0.75rem;
+}
+
+.selected-video {
+  display: grid;
+  gap: 0.5rem;
+}
+
+footer {
+  justify-content: flex-end;
+}
+
+.error {
+  color: #b3261e;
+}

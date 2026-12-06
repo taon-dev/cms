@@ -4,6 +4,8 @@ export interface TaonCmsPostDraft extends Pick<
   TaonCmsContentFields,
   | 'type'
   | 'videoKey'
+  | 'youtubeVideoId'
+  | 'youtubeVideoUrl'
   | 'audioKey'
   | 'attachmentKey'
   | 'thumbnailKey'

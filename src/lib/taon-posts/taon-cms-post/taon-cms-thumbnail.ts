@@ -16,6 +16,8 @@ export function defaultThumbnailUrl(key: string): string | null {
       '<path d="M260 126h120v112H260z M280 152h80m-80 20h80m-80 20h52" />',
     video:
       '<rect x="248" y="132" width="144" height="100" rx="16"/><path d="m308 158 40 24-40 24z"/>',
+    'youtube-video':
+      '<rect x="248" y="132" width="144" height="100" rx="16"/><path d="m308 158 40 24-40 24z"/>',
     audio: '<path d="M280 164v40m20-60v80m20-98v116m20-98v80m20-60v40"/>',
     attachment:
       '<path d="M276 124h60l32 32v84h-92z M336 124v36h32m-70 30h48m-48 22h36"/>',

@@ -1,0 +1,45 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.html:2
+msgid "Select a YouTube video"
+msgstr ""
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.html:5
+msgid "Search YouTube"
+msgstr ""
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.html:18
+msgid "Search"
+msgstr ""
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.html:39
+msgid "Search results will appear here."
+msgstr ""
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.html:43
+msgid "Paste a video URL or ID"
+msgstr ""
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.html:46
+msgid "YouTube URL or video ID"
+msgstr ""
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.html:54
+msgid "Use video"
+msgstr ""
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.html:69
+msgid "Open on YouTube"
+msgstr ""
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.html:75
+msgid "Cancel"
+msgstr ""
+
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.html:82
+msgid "Confirm selection"
+msgstr ""

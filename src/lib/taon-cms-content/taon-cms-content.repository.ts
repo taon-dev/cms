@@ -22,6 +22,8 @@ import type {
   TaonCmsContentSnapshot,
   TaonCmsCreateContent,
   TaonCmsCreateRelatedChildInput,
+  TaonCmsCreateRelatedYoutubeChildInput,
+  TaonCmsCreateRelatedYoutubeChildResult,
   TaonCmsCreateRelatedChildResult,
   TaonCmsRestoreContent,
   TaonCmsUpdateContent,
@@ -189,6 +191,115 @@ export class TaonCmsContentRepository extends TaonBaseRepository<TaonCmsContentE
         false,
       );
       return { child, parentVersion: updatedParent.version };
+    });
+    //#endregion
+  }
+
+  async createRelatedYoutubeChild(
+    parentId: number,
+    input: TaonCmsCreateRelatedYoutubeChildInput,
+  ): Promise<TaonCmsCreateRelatedYoutubeChildResult> {
+    //#region @websqlFunc
+    requireContentId(parentId, 'parentId');
+    if (
+      !input ||
+      typeof input !== 'object' ||
+      typeof input.title !== 'string' ||
+      !input.title.trim() ||
+      input.title.trim().length > 255 ||
+      typeof input.youtubeVideoId !== 'string' ||
+      !/^[A-Za-z0-9_-]{11}$/.test(input.youtubeVideoId) ||
+      input.youtubeVideoUrl !==
+        `https://www.youtube.com/watch?v=${input.youtubeVideoId}` ||
+      typeof input.thumbnailKey !== 'string' ||
+      !input.thumbnailKey.trim() ||
+      input.thumbnailKey.length > 1024
+    ) {
+      contentError('The YouTube child post input is invalid.');
+    }
+    return this.connection.transaction('SERIALIZABLE', async manager => {
+      const parent = await this.requireContent(parentId, manager);
+      const existing = parent.relatedPosts.find(
+        child =>
+          child.type === TaonCmsContentType.YoutubeVideo &&
+          child.youtubeVideoId === input.youtubeVideoId,
+      );
+      if (existing) {
+        return {
+          child: existing,
+          parentVersion: parent.version,
+          created: false,
+        };
+      }
+      if (
+        !input.thumbnailKey.startsWith('cms-placeholder:') &&
+        (await this.isMediaKeyInUseWithinManager(input.thumbnailKey, manager))
+      ) {
+        contentError(
+          'The uploaded thumbnail is already assigned to a post.',
+          409,
+        );
+      }
+
+      const inheritedVisibility = await this.resolveVisibilityConfiguration(
+        parent,
+        manager,
+      );
+      const status = parent.applyVisibilityToRelatedPosts
+        ? this.contentStatus(parent.status)
+        : inheritedVisibility.source
+          ? inheritedVisibility.status
+          : 'draft';
+      const repository = manager.getRepository<TaonCmsContentEntity>(
+        this.target,
+      );
+      const baseSlug = _.kebabCase(input.title.trim());
+      if (!baseSlug) {
+        contentError(
+          'The YouTube video title cannot be converted into a URL slug.',
+        );
+      }
+      let slug = baseSlug;
+      let suffix = 2;
+      while (await repository.findOneBy({ slug })) {
+        slug = `${baseSlug}-${suffix}`;
+        suffix += 1;
+      }
+      const child = await this.createContentWithManager(
+        {
+          title: input.title.trim(),
+          slug,
+          type: TaonCmsContentType.YoutubeVideo,
+          youtubeVideoId: input.youtubeVideoId,
+          youtubeVideoUrl: input.youtubeVideoUrl,
+          thumbnailKey: input.thumbnailKey,
+          status,
+          publishedAt: status === 'published' ? new Date() : null,
+          relatedPostIds: [],
+          tagIds: [],
+          permissionIds: [],
+          applicationHook: null,
+        },
+        manager,
+      );
+      const snapshot = await this.snapshotOf(parent, manager);
+      snapshot.relatedPostIds = [
+        ...parent.relatedPosts.map(relatedPost => relatedPost.id),
+        child.id,
+      ];
+      const updatedParent = await this.commitUpdate(
+        parent,
+        parent.version,
+        snapshot,
+        manager,
+        undefined,
+        false,
+      );
+      return {
+        child,
+        parentVersion: updatedParent.version,
+        created: true,
+      };
     });
     //#endregion
   }
@@ -964,9 +1075,12 @@ export class TaonCmsContentRepository extends TaonBaseRepository<TaonCmsContentE
       const publicChildren: TaonCmsContentEntity[] = [];
       for (const child of parent.relatedPosts) {
         if (
-          child.type !== TaonCmsContentType.Video ||
+          (child.type !== TaonCmsContentType.Video &&
+            child.type !== TaonCmsContentType.YoutubeVideo) ||
           child.status !== 'published' ||
-          !child.videoKey
+          (child.type === TaonCmsContentType.Video
+            ? !child.videoKey
+            : !child.youtubeVideoId)
         ) {
           continue;
         }
@@ -1545,7 +1659,7 @@ export class TaonCmsContentRepository extends TaonBaseRepository<TaonCmsContentE
       input.publishedAt === undefined
         ? (current?.publishedAt ?? null)
         : input.publishedAt;
-    return {
+    const fields: TaonCmsContentFields = {
       type,
       title,
       slug,
@@ -1554,6 +1668,14 @@ export class TaonCmsContentRepository extends TaonBaseRepository<TaonCmsContentE
         input.videoKey === undefined
           ? (current?.videoKey ?? null)
           : input.videoKey,
+      youtubeVideoId:
+        input.youtubeVideoId === undefined
+          ? (current?.youtubeVideoId ?? null)
+          : input.youtubeVideoId,
+      youtubeVideoUrl:
+        input.youtubeVideoUrl === undefined
+          ? (current?.youtubeVideoUrl ?? null)
+          : input.youtubeVideoUrl,
       audioKey:
         input.audioKey === undefined
           ? (current?.audioKey ?? null)
@@ -1589,6 +1711,8 @@ export class TaonCmsContentRepository extends TaonBaseRepository<TaonCmsContentE
         current?.applyVisibilityToRelatedPosts ??
         false,
     };
+    validateContentInput(fields, true);
+    return fields;
   }
 
   private async snapshotOf(

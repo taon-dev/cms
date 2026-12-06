@@ -4,46 +4,46 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/lib/taon-cms-content/taon-cms-content.controller.ts:168
+#: src/lib/taon-cms-content/taon-cms-content.controller.ts:188
 msgid "You can't manage posts"
 msgstr "Sie können keine Beiträge verwalten"
 
-#: src/lib/taon-cms-content/taon-cms-content.controller.ts:282
+#: src/lib/taon-cms-content/taon-cms-content.controller.ts:302
 msgid "Content was not found."
 msgstr "Inhalt wurde nicht gefunden."
 
-#: src/lib/taon-cms-content/taon-cms-content.controller.ts:295
+#: src/lib/taon-cms-content/taon-cms-content.controller.ts:315
 msgid "Content has no [[ type ]] media."
 msgstr "Dieser Inhalt enthält keine Medien vom Typ [[ type ]]."
 
-#: src/lib/taon-cms-content/taon-cms-content.controller.ts:302
+#: src/lib/taon-cms-content/taon-cms-content.controller.ts:322
 msgid "The media file was not found in storage."
 msgstr "Die Mediendatei wurde nicht im Speicher gefunden."
 
-#: src/lib/taon-cms-content/taon-cms-content.controller.ts:340
+#: src/lib/taon-cms-content/taon-cms-content.controller.ts:360
 msgid "This content is not publicly accessible."
 msgstr "Dieser Inhalt ist nicht öffentlich zugänglich."
 
-#: src/lib/taon-cms-content/taon-cms-content.controller.ts:355
+#: src/lib/taon-cms-content/taon-cms-content.controller.ts:375
 msgid "You do not have access to this content."
 msgstr "Sie haben keinen Zugriff auf diesen Inhalt."
 
-#: src/lib/taon-cms-content/taon-cms-content.controller.ts:441
-#: src/lib/taon-cms-content/taon-cms-content.controller.ts:490
-#: src/lib/taon-cms-content/taon-cms-content.controller.ts:518
+#: src/lib/taon-cms-content/taon-cms-content.controller.ts:461
+#: src/lib/taon-cms-content/taon-cms-content.controller.ts:510
+#: src/lib/taon-cms-content/taon-cms-content.controller.ts:538
 msgid "The post slug is invalid."
 msgstr "Der Beitrags-Slug ist ungültig."
 
-#: src/lib/taon-cms-content/taon-cms-content.controller.ts:448
-#: src/lib/taon-cms-content/taon-cms-content.controller.ts:497
-#: src/lib/taon-cms-content/taon-cms-content.controller.ts:525
+#: src/lib/taon-cms-content/taon-cms-content.controller.ts:468
+#: src/lib/taon-cms-content/taon-cms-content.controller.ts:517
+#: src/lib/taon-cms-content/taon-cms-content.controller.ts:545
 msgid "The post was not found."
 msgstr "Der Beitrag wurde nicht gefunden."
 
-#: src/lib/taon-cms-content/taon-cms-content.controller.ts:451
+#: src/lib/taon-cms-content/taon-cms-content.controller.ts:471
 msgid "The post is not a JSON Table."
 msgstr "Der Beitrag ist keine JSON-Tabelle."
 
-#: src/lib/taon-cms-content/taon-cms-content.controller.ts:471
+#: src/lib/taon-cms-content/taon-cms-content.controller.ts:491
 msgid "JSON Table content is invalid: [[ error ]]"
 msgstr "Der Inhalt der JSON-Tabelle ist ungültig: [[ error ]]"
