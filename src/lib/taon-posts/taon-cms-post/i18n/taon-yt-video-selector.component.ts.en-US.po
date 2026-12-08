@@ -4,22 +4,22 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:63
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:71
 msgid "Current YouTube video"
 msgstr ""
 
-#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:93
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:101
 msgid "No YouTube videos were found."
 msgstr ""
 
-#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:98
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:106
 msgid "YouTube search failed. You can still paste a video URL or ID below."
 msgstr ""
 
-#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:111
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:119
 msgid "Enter a valid YouTube video URL or 11-character video ID."
 msgstr ""
 
-#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:118
+#: src/lib/taon-posts/taon-cms-post/taon-yt-video-selector.component.ts:128
 msgid "YouTube video [[ videoId ]]"
 msgstr ""

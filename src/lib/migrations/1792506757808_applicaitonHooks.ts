@@ -18,39 +18,6 @@ export class CmsContext_1792506757808_applicaitonHooks extends TaonBaseMigration
   async up(queryRunner: QueryRunner): Promise<any> {
     await queryRunner.startTransaction();
     try {
-      if (!(await queryRunner.hasTable(this.APPLICATION_HOOK_TABLE))) {
-        await queryRunner.createTable(
-          new Table({
-            name: this.APPLICATION_HOOK_TABLE,
-            columns: [
-              {
-                name: 'id',
-                type: 'integer',
-                isPrimary: true,
-                isGenerated: true,
-                generationStrategy: 'increment',
-              },
-              { name: 'hook', type: 'varchar', isUnique: true },
-              {
-                name: 'contentId',
-                type: 'integer',
-                isNullable: true,
-                isUnique: true,
-              },
-            ],
-            foreignKeys: [
-              {
-                columnNames: ['contentId'],
-                referencedTableName: this.CONTENT_TABLE,
-                referencedColumnNames: ['id'],
-                onDelete: 'SET NULL',
-              },
-            ],
-          }),
-          true,
-        );
-      }
-
       await this.persistApplicationHooks(queryRunner);
       await queryRunner.commitTransaction();
     } catch (error) {
